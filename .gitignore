@@ -1,0 +1,28 @@
+# Private files, local backups and credentials
+.local/
+creds*
+.env*
+*.pem
+*.key
+.DS_Store
+
+# Python and Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+
+# Downloads and runs
+*.parquet
+*.part
+*.partial
+numerai_data/
+numerai_live/
+numerai_results/
+compact_results/
+submission_round_*.csv
+!results/submission_round_*.csv
+
+# Local rehearsal notes and work in progress
+/raw/
