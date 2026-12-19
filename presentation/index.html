@@ -152,6 +152,12 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-score .col .callout{font-size:33px;align-self:center;padding:16px 21px}
 .t-score .foot{display:grid;grid-template-columns:1fr 1fr;gap:94px;margin-top:27px;padding-top:22px;font-size:29px;color:var(--sub)}
 .t-score .foot strong{color:var(--fg)}
+.t-split .grid{grid-template-columns:1.04fr 1fr;gap:68px}
+.t-split .gaps{height:100%}
+.t-split .gaps th{text-align:left;padding:8px 8px 19px}
+.t-split .gaps td{padding:18px 8px;font-size:33px;font-weight:500;vertical-align:top}
+.t-split .gaps td:first-child{width:205px;color:var(--accent)}
+.t-split .gaps td span{display:block;color:var(--sub);font-size:28px;line-height:1.32;font-weight:400;margin-top:8px}
 </style>
 </head>
 <body>
@@ -295,7 +301,7 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 <header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Проверка качества<b>05</b></span></header>
 <h2 data-cu-role="title">Почему нельзя учиться на прошлой пятнице?</h2>
 <div class="grid">
-<div class="col"><p>Прошло всего 5 торговых дней из 60. Ответ для прошлой пятницы пока в будущем.</p><svg role="img" aria-label="При зазоре в одну неделю ответ ещё неизвестен. За 16 недель он успеет появиться." viewBox="0 0 888 315">
+<div class="col"><p>За неделю прошло всего 5 торговых дней из 60. Ответ для прошлой пятницы ещё неизвестен.</p><svg role="img" aria-label="При зазоре в одну неделю ответ ещё неизвестен. За 16 недель он успеет появиться." viewBox="0 0 888 315">
 <rect x="558.00" y="44.00" width="330.00" height="268.00" fill="var(--tile)"/>
 <text x="558" y="29" text-anchor="middle" font-size="28" class="muted">День прогноза</text>
 <line x1="558.00" y1="44.00" x2="558.00" y2="312.00" stroke="var(--sub)" stroke-width="2" stroke-dasharray="7 7"/>
@@ -306,16 +312,15 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 <line x1="0.00" y1="241.00" x2="888.00" y2="241.00" stroke="var(--line)" stroke-width="2" />
 <rect x="46.00" y="207.00" width="351.00" height="68.00" fill="var(--blue)"/>
 <text x="221" y="251" text-anchor="middle" font-size="30" class="">60 торговых дней</text>
-<text x="0" y="187" text-anchor="start" font-size="30" class="">Зазор в 16 недель</text></svg><div class="callout">LightGBM на 100 признаках без зазора дал IC 0,0331. С зазором 12 недель — 0,0261.</div></div>
-<div class="col"><table>
-<tr><th>Период</th><th>Что проверяли</th></tr>
-<tr><td>2013 и 2015</td><td>Настройки моделей</td></tr>
-<tr><td>2017–2018</td><td>Модели и признаки</td></tr>
-<tr><td>2022–2023</td><td>Выбор весов ансамбля<br>104 недели</td></tr>
-<tr><td>Янв. — авг. 2026</td><td>Итоговый тест<br>35 недель</td></tr>
+<text x="0" y="187" text-anchor="start" font-size="30" class="">Зазор в 16 недель</text></svg><div class="callout">Базовый LightGBM без зазора дал IC 0,0331.<br>С зазором в 12 недель — 0,0261.</div></div>
+<div class="col"><table class="gaps">
+<tr><th>Зазор</th><th>Этап эксперимента</th></tr>
+<tr><td>12 недель</td><td>Проверка на утечку<span>Сравнили IC с зазором и без него</span></td></tr>
+<tr><td>14 недель</td><td>Выбор моделей и признаков<span>2013 и 2015 · настройка параметров<br>2017–2018 · сравнение моделей</span></td></tr>
+<tr><td>16 недель</td><td>Валидация и тест<span>2022–2023 · выбор весов, 104 недели<br>Январь — август 2026 · тест, 35 недель</span></td></tr>
 </table></div>
 </div>
-<div class="foot"><span>В финальном опыте оставили <em>16 недель</em> до каждой проверки. Все ответы для обучения уже известны.</span></div>
+<div class="foot"><span>60 торговых дней — это <em>примерно 12 недель</em>. На праздники оставили запас от 2 до 4 недель.</span></div>
 </section>
 </main>
 
