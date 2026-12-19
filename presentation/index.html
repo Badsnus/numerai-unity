@@ -54,7 +54,6 @@ tr.focus td:last-child{font-weight:500;color:var(--accent)}
 .t-resid .formula{font-size:60px;font-weight:500;letter-spacing:-.035em}
 .t-mix h2,.t-check h2{font-size:70px}.t-mix .grid{grid-template-columns:1.12fr 1fr;gap:104px}.t-mix td{font-size:33px;padding:21px 10px}.t-mix .sub{font-size:31px}
 .t-check .grid{grid-template-columns:1fr 1.16fr}.t-check td{font-size:36px;padding:22px 12px}
-.t-april .grid{grid-template-columns:1.65fr 1fr;gap:72px}
 .t-case .grid{grid-template-columns:1.15fr 1fr;gap:80px}.t-case td{padding:22px 12px}
 .t-team .grid{grid-template-columns:repeat(4,1fr);gap:22px}.t-team h2{margin-bottom:36px}
 .person h3{font-size:39px;margin:18px 0 8px}.person .sub{font-size:26px}
@@ -77,21 +76,15 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-split td:first-child{width:275px}
 .t-clean td{padding:18px 10px}
 .t-mix td{padding:19px 10px}
-.t-check .col:last-child,.t-case .col:first-child,.t-april .col:first-child{justify-content:center}
+.t-check .col:last-child,.t-case .col:first-child{justify-content:center}
 .t-check .col:last-child svg{width:97%}
 .t-check td{padding:19px 10px}
-.t-check .col p,.t-clean .col p,.t-case .col p:not(.sub),.t-april .col p:not(.sub){font-size:34px}
-.t-april .col:first-child svg{width:96%}
+.t-check .col p,.t-clean .col p,.t-case .col p:not(.sub){font-size:34px}
 .t-case .col:first-child{justify-content:space-between}
 .t-case .col:first-child svg{width:94%}
 .t-case td{padding:16px 10px}
 .t-case .grid{grid-template-columns:1.04fr 1fr}
 .t-case .col:first-child svg{width:93%}
-.t-april .foot{font-size:30px}
-.t-april .grid{grid-template-columns:1.55fr 1fr}
-.t-april .col:first-child svg{width:94%}
-.t-april .rule{padding-top:22px}
-.t-april .col .sub{font-size:30px}
 .t-live .grid{gap:100px}
 .t-data .sub{font-size:29px}
 .t-data td{padding:14px 12px}
@@ -170,6 +163,14 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .trials .best i{background:var(--blue)}
 .t-model .foot{display:grid;grid-template-columns:1fr 1fr;gap:62px;align-items:start;margin-top:12px;padding-top:20px;font-size:28px;line-height:1.2}
 .t-model .foot strong{display:block;color:var(--accent);font-size:32px;margin-bottom:8px}
+.t-april h2{font-size:67px;margin:48px 0 39px}
+.t-april h3{font-size:40px}
+.t-april .grid{grid-template-columns:1000px 1fr;gap:82px}
+.t-april td{padding:10px 10px;font-size:32px}
+.t-april th{padding:7px 10px 11px;font-size:27px;vertical-align:bottom}
+.t-april .april-mean td{font-weight:500;border-bottom:none;padding-top:18px}
+.t-april .sub{font-size:30px}
+.t-april .foot{font-size:31px;margin-top:28px;padding-top:23px}
 </style>
 </head>
 <body>
@@ -548,41 +549,80 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-april" data-cu-slide="12-april" aria-label="Разбор ошибок">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Разбор ошибок<b>12</b></span></header>
-<h2 data-cu-role="title">В апреле базовая модель выиграла 3 из 4 недель</h2>
+<section class="slide t-april" data-cu-slide="12-april" aria-label="Разбор ошибок  /  Январь — август 2026">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Разбор ошибок  /  Январь — август 2026<b>12</b></span></header>
+<h2 data-cu-role="title">Ансамбль обошёл базовую модель в 5 из 8 месяцев</h2>
 <div class="grid">
-<div class="col"><svg role="img" aria-label="Только 3 апреля ансамбль обошёл базовую модель. Максимальный отрыв базы 17 апреля." viewBox="0 0 1005 535">
-<rect x="0.00" y="6.00" width="30.00" height="26.00" fill="var(--blue)"/>
-<text x="44" y="30" text-anchor="start" font-size="32" class="">Ансамбль</text>
-<rect x="270.00" y="6.00" width="30.00" height="26.00" fill="var(--sub)"/>
-<text x="315" y="30" text-anchor="start" font-size="32" class="">Базовый LightGBM</text>
-<text x="1000" y="30" text-anchor="end" font-size="30" class="muted">NCORR</text>
-<line x1="105.00" y1="104.00" x2="1000.00" y2="104.00" stroke="var(--line)" stroke-width="2" />
-<text x="86" y="114.0" text-anchor="end" font-size="28" class="muted">0,02</text>
-<line x1="105.00" y1="212.00" x2="1000.00" y2="212.00" stroke="var(--line)" stroke-width="2" />
-<text x="86" y="222.0" text-anchor="end" font-size="28" class="muted">0,01</text>
-<line x1="105.00" y1="320.00" x2="1000.00" y2="320.00" stroke="var(--sub)" stroke-width="2" />
-<text x="86" y="330" text-anchor="end" font-size="28" class="muted">0</text>
-<line x1="105.00" y1="428.00" x2="1000.00" y2="428.00" stroke="var(--line)" stroke-width="2" />
-<text x="86" y="438.0" text-anchor="end" font-size="28" class="muted">−0,01</text>
-<text x="215" y="516" text-anchor="middle" font-size="31" class="">03 апреля</text>
-<rect x="145.00" y="204.97" width="66.00" height="115.03" fill="var(--blue)"/>
-<rect x="219.00" y="235.97" width="66.00" height="84.03" fill="var(--sub)"/>
-<text x="440" y="516" text-anchor="middle" font-size="31" class="">10 апреля</text>
-<rect x="370.00" y="320.00" width="66.00" height="9.81" fill="var(--blue)"/>
-<rect x="444.00" y="178.98" width="66.00" height="141.02" fill="var(--sub)"/>
-<text x="665" y="516" text-anchor="middle" font-size="31" class="key">17 апреля</text>
-<rect x="595.00" y="320.00" width="66.00" height="119.14" fill="var(--blue)"/>
-<rect x="669.00" y="84.08" width="66.00" height="235.92" fill="var(--sub)"/>
-<text x="890" y="516" text-anchor="middle" font-size="31" class="">24 апреля</text>
-<rect x="820.00" y="320.00" width="66.00" height="101.36" fill="var(--blue)"/>
-<rect x="894.00" y="91.24" width="66.00" height="228.76" fill="var(--sub)"/></svg></div>
-<div class="col"><div><h3>Ансамбль за апрель</h3><div class="figure accent" style="margin:22px 0">−0,00267</div><p>У LightGBM на 100 признаках +0,01597.</p></div>
-<div class="rule"><p>Убирали по одному прогнозу и пересчитывали веса. Больше всего помог отказ от истории тикера.</p></div>
-<p class="sub">NCORR вырос на 0,00170, но остался ниже нуля (−0,00097).</p></div>
+<div class="col">
+<h3>Средний недельный NCORR по месяцам</h3>
+<svg role="img" aria-label="Средний недельный NCORR за январь — август 2026 года. Ансамбль опередил базовую модель в пяти месяцах и бенчмарк Numerai в двух. Только в апреле среднее у ансамбля было отрицательным." viewBox="0 0 1000 480">
+<path d="M0 22 h58" stroke="var(--accent)"  stroke-width="6"/>
+<text x="71" y="32" text-anchor="start" font-size="29" class="key">Ансамбль</text>
+<path d="M261 22 h58" stroke="var(--fg)"  stroke-width="6"/>
+<text x="332" y="32" text-anchor="start" font-size="29" class="">Базовый LightGBM</text>
+<path d="M649 22 h58" stroke="var(--bar)" stroke-dasharray="13 10" stroke-width="6"/>
+<text x="720" y="32" text-anchor="start" font-size="29" class="">Бенчмарк Numerai</text>
+<rect x="425" y="67" width="106" height="364" rx="8" fill="var(--shade)"/>
+<path d="M91 391.00 H987" stroke="var(--sub)" stroke-width="2"/>
+<text x="73" y="401" text-anchor="end" font-size="28" class="muted">0</text>
+<path d="M91 293.20 H987" stroke="var(--line)" stroke-width="2"/>
+<text x="73" y="303" text-anchor="end" font-size="28" class="muted">0,02</text>
+<path d="M91 195.40 H987" stroke="var(--line)" stroke-width="2"/>
+<text x="73" y="205" text-anchor="end" font-size="28" class="muted">0,04</text>
+<path d="M91 97.60 H987" stroke="var(--line)" stroke-width="2"/>
+<text x="73" y="108" text-anchor="end" font-size="28" class="muted">0,06</text>
+<text x="130" y="470" text-anchor="middle" font-size="30" class="muted">Янв</text>
+<text x="246" y="470" text-anchor="middle" font-size="30" class="muted">Фев</text>
+<text x="362" y="470" text-anchor="middle" font-size="30" class="muted">Мар</text>
+<text x="478" y="470" text-anchor="middle" font-size="30" class="key">Апр</text>
+<text x="594" y="470" text-anchor="middle" font-size="30" class="muted">Май</text>
+<text x="710" y="470" text-anchor="middle" font-size="30" class="muted">Июн</text>
+<text x="826" y="470" text-anchor="middle" font-size="30" class="muted">Июл</text>
+<text x="942" y="470" text-anchor="middle" font-size="30" class="muted">Авг</text>
+<polyline points="130,151.95 246,188.46 362,315.72 478,360.51 594,141.42 710,112.99 826,115.08 942,231.23" stroke="var(--bar)" stroke-dasharray="13 10" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="130" cy="151.95" r="7" fill="var(--bar)"><title>2026-01 · 0,04889</title></circle>
+<circle cx="246" cy="188.46" r="7" fill="var(--bar)"><title>2026-02 · 0,04142</title></circle>
+<circle cx="362" cy="315.72" r="7" fill="var(--bar)"><title>2026-03 · 0,01540</title></circle>
+<circle cx="478" cy="360.51" r="7" fill="var(--bar)"><title>2026-04 · 0,00624</title></circle>
+<circle cx="594" cy="141.42" r="7" fill="var(--bar)"><title>2026-05 · 0,05104</title></circle>
+<circle cx="710" cy="112.99" r="7" fill="var(--bar)"><title>2026-06 · 0,05685</title></circle>
+<circle cx="826" cy="115.08" r="7" fill="var(--bar)"><title>2026-07 · 0,05643</title></circle>
+<circle cx="942" cy="231.23" r="7" fill="var(--bar)"><title>2026-08 · 0,03267</title></circle>
+<polyline points="130,269.78 246,213.66 362,291.28 478,312.93 594,250.32 710,247.46 826,311.72 942,316.13" stroke="var(--fg)"  fill="none" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="130" cy="269.78" r="7" fill="var(--fg)"><title>2026-01 · 0,02479</title></circle>
+<circle cx="246" cy="213.66" r="7" fill="var(--fg)"><title>2026-02 · 0,03627</title></circle>
+<circle cx="362" cy="291.28" r="7" fill="var(--fg)"><title>2026-03 · 0,02039</title></circle>
+<circle cx="478" cy="312.93" r="7" fill="var(--fg)"><title>2026-04 · 0,01597</title></circle>
+<circle cx="594" cy="250.32" r="7" fill="var(--fg)"><title>2026-05 · 0,02877</title></circle>
+<circle cx="710" cy="247.46" r="7" fill="var(--fg)"><title>2026-06 · 0,02935</title></circle>
+<circle cx="826" cy="311.72" r="7" fill="var(--fg)"><title>2026-07 · 0,01621</title></circle>
+<circle cx="942" cy="316.13" r="7" fill="var(--fg)"><title>2026-08 · 0,01531</title></circle>
+<polyline points="130,183.17 246,185.26 362,292.83 478,404.05 594,285.81 710,229.33 826,188.01 942,313.31" stroke="var(--accent)"  fill="none" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="130" cy="183.17" r="7" fill="var(--accent)"><title>2026-01 · 0,04250</title></circle>
+<circle cx="246" cy="185.26" r="7" fill="var(--accent)"><title>2026-02 · 0,04207</title></circle>
+<circle cx="362" cy="292.83" r="7" fill="var(--accent)"><title>2026-03 · 0,02008</title></circle>
+<circle cx="478" cy="404.05" r="10" fill="var(--accent)"><title>2026-04 · −0,00267</title></circle>
+<circle cx="594" cy="285.81" r="7" fill="var(--accent)"><title>2026-05 · 0,02151</title></circle>
+<circle cx="710" cy="229.33" r="7" fill="var(--accent)"><title>2026-06 · 0,03306</title></circle>
+<circle cx="826" cy="188.01" r="7" fill="var(--accent)"><title>2026-07 · 0,04151</title></circle>
+<circle cx="942" cy="313.31" r="7" fill="var(--accent)"><title>2026-08 · 0,01589</title></circle>
+</svg>
 </div>
-<div class="foot"><span>Самый большой разрыв — <em>17 апреля</em>. В этот день среди фаворитов ансамбля были Tesla и Intuitive Surgical.</span></div>
+<div class="col">
+<h3>В апреле уступили 3 раза из 4</h3>
+<table aria-label="Сравнение NCORR за четыре пятницы апреля">
+<thead><tr><th>Дата</th><th>Ансамбль</th><th>Базовый<br>LightGBM</th></tr></thead>
+<tbody>
+<tr><td>3 апреля</td><td>0,01065</td><td>0,00778</td></tr>
+<tr><td>10 апреля</td><td>−0,00091</td><td>0,01306</td></tr>
+<tr class="chosen"><td>17 апреля</td><td>−0,01103</td><td>0,02184</td></tr>
+<tr><td>24 апреля</td><td>−0,00939</td><td>0,02118</td></tr>
+<tr class="april-mean"><td>Среднее</td><td>−0,00267</td><td>0,01597</td></tr>
+</tbody></table>
+<p class="sub">Самый большой разрыв — <em>17 апреля</em>. Разберём две акции из топ-3 % прогноза.</p>
+</div>
+</div>
+<div class="foot"><span>Без истории тикера NCORR за апрель вырос на <em>0,00170</em>, но остался отрицательным (<em>−0,00097</em>).</span></div>
 </section>
 </main>
 
