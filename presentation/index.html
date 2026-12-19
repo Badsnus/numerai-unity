@@ -150,11 +150,11 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-split .gaps td{padding:18px 8px;font-size:33px;font-weight:500;vertical-align:top}
 .t-split .gaps td:first-child{width:205px;color:var(--accent)}
 .t-split .gaps td span{display:block;color:var(--sub);font-size:28px;line-height:1.32;font-weight:400;margin-top:8px}
-.t-model h2{margin:44px 0 23px}
-.t-model .trial-context{font-size:29px;color:var(--sub);margin-bottom:26px}
+.t-model h2{margin:32px 0 14px;font-size:70px}
+.t-model .trial-context{font-size:29px;color:var(--sub);margin-bottom:15px}
 .t-model .trial-context span:first-child{color:var(--fg);font-size:33px;font-weight:500}
 .t-model .trials{table-layout:fixed;text-align:left;flex:1}
-.trials th,.trials td{padding:9px 10px;line-height:1.13;border:0}
+.trials th,.trials td{padding:6px 10px;line-height:1.13;border:0}
 .trials th{font-size:27px}
 .trials td{font-size:29px}
 .trials tbody{border-top:2px solid var(--line)}
@@ -168,7 +168,8 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .trials .ic i{height:20px;background:var(--bar)}
 .trials .best{color:var(--accent);font-weight:500}
 .trials .best i{background:var(--blue)}
-.t-model .foot{margin-top:15px;padding-top:23px;font-size:30px}
+.t-model .foot{display:grid;grid-template-columns:1fr 1fr;gap:62px;align-items:start;margin-top:12px;padding-top:20px;font-size:28px;line-height:1.2}
+.t-model .foot strong{display:block;color:var(--accent);font-size:32px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -351,14 +352,19 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 <tbody class="features">
 <tr><th scope="rowgroup" rowspan="3">Только<br>признаки</th><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>100 признаков + 22 фактора</td><td><div class="ic best"><i aria-hidden="true" style="width:119.3px"></i>0,02875</div></td></tr>
 <tr><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>122 + агрегаты и ранги</td><td><div class="ic"><i aria-hidden="true" style="width:100.4px"></i>0,02419</div></td></tr>
-<tr><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>122 + 50 отобранных признаков</td><td><div class="ic"><i aria-hidden="true" style="width:120.2px"></i>0,02897</div></td></tr>
+<tr><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>122 + 50 из набора medium</td><td><div class="ic"><i aria-hidden="true" style="width:120.2px"></i>0,02897</div></td></tr>
 </tbody>
 <tbody>
 <tr><th scope="rowgroup" rowspan="2">Признаки<br>и настройки</th><td>LightGBM</td><td>520</td><td>4</td><td>Все 1 039 признаков</td><td><div class="ic"><i aria-hidden="true" style="width:146.7px"></i>0,03534</div></td></tr>
 <tr><td>LightGBM</td><td>360</td><td>6</td><td>372 признака + страна</td><td><div class="ic best"><i aria-hidden="true" style="width:149.5px"></i>0,03602</div></td></tr>
 </tbody>
 </table>
-<div class="foot"><span>При тех же настройках LightGBM добавили 22 финансовых фактора. Средний IC вырос <em>с 0,02512 до 0,02875</em>.</span></div>
+<div class="foot">
+<div><strong>Агрегаты и ранги</strong>
+<p>По группам признаков взяли среднее и стандартное отклонение. Ранг по каждому из 22 факторов — место среди акций с данными за эту пятницу, делённое на их число.</p></div>
+<div><strong>Отбор 50 признаков из medium</strong>
+<p>Для каждого из 250 признаков усреднили недельные корреляции с Jupiter на обучающих данных. Взяли 50 наибольших по модулю значений.</p></div>
+</div>
 </section>
 </main>
 
