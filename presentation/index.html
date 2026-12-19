@@ -54,7 +54,7 @@ tr.focus td:last-child{font-weight:500;color:var(--accent)}
 .t-model p{font-size:32px;line-height:1.27}.t-model h3{margin-bottom:13px;font-size:39px}
 .t-resid .grid{grid-template-columns:1.06fr 1fr;gap:100px}
 .t-resid .formula{font-size:60px;font-weight:500;letter-spacing:-.035em}
-.t-mix h2,.t-check h2{font-size:70px}.t-mix .grid{grid-template-columns:1.37fr 1fr;gap:88px}.t-mix td{font-size:33px;padding:21px 10px}.t-mix .sub{font-size:31px}
+.t-mix h2,.t-check h2{font-size:70px}.t-mix .grid{grid-template-columns:1.12fr 1fr;gap:104px}.t-mix td{font-size:33px;padding:21px 10px}.t-mix .sub{font-size:31px}
 .t-check .grid{grid-template-columns:1fr 1.16fr}.t-check td{font-size:36px;padding:22px 12px}
 .t-april .grid{grid-template-columns:1.65fr 1fr;gap:72px}
 .t-case .grid{grid-template-columns:1.15fr 1fr;gap:80px}.t-case td{padding:22px 12px}
@@ -105,7 +105,26 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-model .grid{grid-template-columns:1.28fr 1fr}
 .t-model p{font-size:31px}
 .t-clean td{padding:15px 9px}
-.t-mix h2{font-size:68px}
+.t-first h2{margin-bottom:23px}
+.t-first .idea{font-size:36px;color:var(--sub)}
+.t-first .flow{display:grid;grid-template-columns:1fr 260px 300px;align-items:center;margin:auto 0}
+.channels{height:500px;display:grid;grid-template-rows:repeat(4,1fr)}
+.channel{display:grid;grid-template-columns:166px 1fr 110px;gap:27px;align-items:center;padding-right:25px}
+.channel+.channel{border-top:2px solid var(--line)}
+.channel h3{font-size:36px;margin-bottom:6px;letter-spacing:-.02em}
+.channel p{font-size:28px;line-height:1.17;color:var(--sub)}
+.channel .keyname{font-size:34px;font-weight:500;line-height:1;padding:20px 0;border-radius:12px;text-align:center;background:var(--shade);color:var(--accent)}
+.channel strong{text-align:right;font-size:43px;letter-spacing:-.035em}
+.t-first .target{background:var(--blue);color:#051323;padding:36px 0;text-align:center;border-radius:16px}
+.t-first .target h3{font-size:52px}
+.t-first .foot{margin-top:0;font-size:31px}
+.t-mix h2{font-size:74px}
+.t-mix .shares .row{font-size:31px;margin-bottom:19px;color:var(--sub)}
+.t-mix .band{display:grid;grid-template-columns:3fr 1fr;gap:5px;font-size:73px;line-height:1;font-weight:700;letter-spacing:-.05em;text-align:center}
+.t-mix .band div{padding:41px 0;background:#e2e8ec;color:#161819}
+.t-mix .band div+div{background:var(--blue);color:#051323}
+.t-mix .rule .sub{margin-top:20px}
+.t-mix .rule strong{color:var(--accent)}
 .t-mix .foot,.t-resid .foot{font-size:30px}
 .t-check .grid{grid-template-columns:1fr 1.07fr;gap:54px}
 .t-check td{font-size:32px;padding:15px 9px}
@@ -368,8 +387,34 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-resid light" data-cu-slide="08-resid" aria-label="Новая цель обучения">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Новая цель обучения<b>08</b></span></header>
+<section class="slide t-first" data-cu-slide="08-first" aria-label="Первый ансамбль">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Первый ансамбль<b>08</b></span></header>
+<h2 data-cu-role="title">Зачем понадобились четыре прогноза?</h2>
+<p class="idea">Если модели ошибаются на разных акциях, их общий рейтинг может оказаться точнее.</p>
+<div class="flow">
+<div class="channels">
+<div class="channel"><span class="keyname">wide</span><div><h3>Все 1 039 признаков</h3><p>LightGBM предсказывает Jupiter на 60 дней.</p></div><strong>30 %</strong></div>
+<div class="channel"><span class="keyname">country</span><div><h3>372 признака и страна</h3><p>Влияние фактора может зависеть от страны.</p></div><strong>30 %</strong></div>
+<div class="channel"><span class="keyname">mixed</span><div><h3>Несколько целей</h3><p>Jupiter на 20 и 60 дней и две нейтрализованные цели.</p></div><strong>25 %</strong></div>
+<div class="channel"><span class="keyname">ticker</span><div><h3>История акции</h3><p>Чем свежее оценка Jupiter, тем больше её вес.</p></div><strong>15 %</strong></div>
+</div>
+<svg viewBox="0 0 260 500" aria-hidden="true">
+<g fill="none" stroke="var(--bar)" stroke-width="3.5">
+<path d="M12 62.5 L167 250 L12 437.5"/>
+<path d="M12 187.5 L167 250 L12 312.5"/>
+</g>
+<g fill="var(--accent)"><circle cx="12" cy="62.5" r="6"/><circle cx="12" cy="187.5" r="6"/><circle cx="12" cy="312.5" r="6"/><circle cx="12" cy="437.5" r="6"/></g>
+<path d="M167 250 H239 M221 232 L239 250 L221 268" stroke="var(--accent)" fill="none" stroke-width="5"/>
+</svg>
+<div class="target"><h3>Рейтинг<br>акций</h3></div>
+</div>
+<div class="foot"><span>Переводим места акций в шкалу от 0 до 1 и складываем четыре оценки с указанными весами.</span></div>
+</section>
+</main>
+
+<main>
+<section class="slide t-resid light" data-cu-slide="09-resid" aria-label="Новая цель обучения">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Новая цель обучения<b>09</b></span></header>
 <h2 data-cu-role="title">Чему можно научиться на ошибках Ridge?</h2>
 <div class="grid">
 <div class="col"><h3>Вернёмся к примеру с Microsoft</h3><svg role="img" aria-label="Ridge оценила Microsoft в 0,60. Фактический результат выше на 0,15." viewBox="0 0 816 315">
@@ -392,33 +437,34 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-mix" data-cu-slide="09-mix" aria-label="Ансамбль">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Ансамбль<b>09</b></span></header>
-<h2 data-cu-role="title">Добавляем пятый прогноз. Какой вес ему дать?</h2>
+<section class="slide t-mix" data-cu-slide="10-mix" aria-label="Ансамбль">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Ансамбль<b>10</b></span></header>
+<h2 data-cu-role="title">Какой вес дать пятому прогнозу?</h2>
 <div class="grid">
-<div class="col"><h3>Четыре прогноза и модель на остатках</h3><table>
-<tr><th>Источник прогноза</th><th>Было</th><th>Стало</th></tr>
-<tr><td>Все 1 039 признаков</td><td>30 %</td><td>22,5 %</td></tr>
-<tr><td>372 признака и страна</td><td>30 %</td><td>22,5 %</td></tr>
-<tr><td>372 признака, смесь целей</td><td>25 %</td><td>18,75 %</td></tr>
-<tr><td>История тикера</td><td>15 %</td><td>11,25 %</td></tr>
-<tr class="chosen"><td>LightGBM на остатках</td><td>0 %</td><td>25 %</td></tr>
-</table></div>
+<div class="col">
+<h3>Итоговый ансамбль</h3>
+<div class="shares">
+<div class="row"><span>Первые четыре прогноза</span><span>Прогноз остатка</span></div>
+<div class="band"><div>75 %</div><div>25 %</div></div>
+</div>
+<div class="rule"><p>Сохранили пропорции внутри первой четвёрки. Каждый старый вес умножили на 0,75.</p>
+<p class="sub">Например, доля <strong>wide</strong> снизилась с 30 % до 22,5 %.</p></div>
+</div>
 <div class="col"><h3>Валидация · 104 недели</h3><table>
 <tr><th>Вес модели на остатках</th><th>NCORR</th></tr>
 <tr><td>0 %</td><td>0,03856</td></tr>
 <tr class="chosen"><td>25 %</td><td>0,03971</td></tr>
 <tr><td>50 %</td><td>0,03970</td></tr>
 <tr><td>75 %</td><td>0,03898</td></tr>
-</table><p class="sub">Выбрали 25 % по максимуму NCORR. Вариант с 50 % почти не уступил.</p></div>
+</table><p class="sub">Лучший средний NCORR дал вес 25 %. При 50 % результат почти такой же.</p></div>
 </div>
-<div class="foot"><span>В каждом из пяти списков переводим места в шкалу от 0 до 1. Затем берём взвешенную сумму.</span></div>
+<div class="foot"><span>До теста зафиксировали веса и заново обучили обе версии ансамбля на одной и той же истории.</span></div>
 </section>
 </main>
 
 <main>
-<section class="slide t-check light" data-cu-slide="10-check" aria-label="Исторический тест  /  Январь — август 2026">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Исторический тест  /  Январь — август 2026<b>10</b></span></header>
+<section class="slide t-check light" data-cu-slide="11-check" aria-label="Исторический тест  /  Январь — август 2026">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Исторический тест  /  Январь — август 2026<b>11</b></span></header>
 <h2 data-cu-role="title">Пятый прогноз помог в 24 из 35 недель</h2>
 <div class="grid">
 <div class="col"><h3>Тест · 247 433 наблюдения</h3><table>
@@ -494,8 +540,8 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-april" data-cu-slide="11-april" aria-label="Разбор ошибок">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Разбор ошибок<b>11</b></span></header>
+<section class="slide t-april" data-cu-slide="12-april" aria-label="Разбор ошибок">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Разбор ошибок<b>12</b></span></header>
 <h2 data-cu-role="title">В апреле базовая модель выиграла 3 из 4 недель</h2>
 <div class="grid">
 <div class="col"><svg role="img" aria-label="Только 3 апреля ансамбль обошёл базовую модель. Максимальный отрыв базы 17 апреля." viewBox="0 0 1005 535">
@@ -533,8 +579,8 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-case light" data-cu-slide="12-case" aria-label="Объяснение прогнозов  /  17 апреля 2026">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Объяснение прогнозов  /  17 апреля 2026<b>12</b></span></header>
+<section class="slide t-case light" data-cu-slide="13-case" aria-label="Объяснение прогнозов  /  17 апреля 2026">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Объяснение прогнозов  /  17 апреля 2026<b>13</b></span></header>
 <h2 data-cu-role="title">Угадали с Tesla, ошиблись с Intuitive Surgical</h2>
 <div class="grid">
 <div class="col"><h3>Место среди акций одной недели</h3><svg role="img" aria-label="Tesla осталась наверху. У Intuitive Surgical прогноз в самом верху, а результат в нижних трёх процентах." viewBox="0 0 865 515">
@@ -574,8 +620,8 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-team" data-cu-slide="13-team" aria-label="Вклад участников">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Вклад участников<b>13</b></span></header>
+<section class="slide t-team" data-cu-slide="14-team" aria-label="Вклад участников">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Вклад участников<b>14</b></span></header>
 <h2 data-cu-role="title">4 руководителя, 0 подчинённых</h2>
 <div class="grid"><div class="person"><div role="img" aria-label="Игорь Плаксин" class="portrait igor"></div><h3>Игорь Плаксин</h3><div class="sub">Head of Data Research</div><p>Изучил данные и проверил, как фильтры аномалий влияют на прогноз.</p></div>
 <div class="person"><div role="img" aria-label="Елена Дудко" class="portrait lena"></div><h3>Елена Дудко</h3><div class="sub">Head of Feature Engineering</div><p>Сравнила наборы признаков, проверила историю тикера и страну компании.</p></div>
@@ -585,8 +631,8 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-live light" data-cu-slide="14-live" aria-label="Предварительные оценки Numerai  /  18 декабря 2026">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Предварительные оценки Numerai  /  18 декабря 2026<b>14</b></span></header>
+<section class="slide t-live light" data-cu-slide="15-live" aria-label="Предварительные оценки Numerai  /  18 декабря 2026">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Предварительные оценки Numerai  /  18 декабря 2026<b>15</b></span></header>
 <h2 data-cu-role="title">Оба прогноза пока в топ-20 % по NCORR</h2>
 <div class="grid">
 <div class="col"><div class="row"><h3>Раунд 1418</h3></div>
@@ -723,8 +769,8 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 </main>
 
 <main>
-<section class="slide t-close" data-cu-slide="15-close" aria-label="Итоги">
-<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Итоги<b>15</b></span></header>
+<section class="slide t-close" data-cu-slide="16-close" aria-label="Итоги">
+<header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Итоги<b>16</b></span></header>
 
 <h1 class="big" data-cu-role="title">Хотели выиграть наносекунду.<br><em>Теперь ждём марта.</em></h1>
 <div class="recap"><div><h3>На историческом тесте</h3><p>Модель на остатках добавила <em>0,00094 NCORR</em> к ансамблю. Одиночный LightGBM на всех признаках оказался чуть сильнее.</p></div>

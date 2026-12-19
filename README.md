@@ -36,7 +36,7 @@ python -m unittest discover -s tests
 
 ### Отправки в Numerai
 
-[UnexpectedBehavior](https://numer.ai/unexpectedbehavior) · Предварительные оценки на 18 декабря 2026 года. В [выгрузке API Numerai](results/numerai_scores_2026-12-18.csv) сохранены NCORR, NMMC и перцентили за каждый доступный день. На слайде 14 показана последняя оценка каждого раунда на эту дату.
+[UnexpectedBehavior](https://numer.ai/unexpectedbehavior) · Предварительные оценки на 18 декабря 2026 года. В [выгрузке API Numerai](results/numerai_scores_2026-12-18.csv) сохранены NCORR, NMMC и перцентили за каждый доступный день. На слайде 15 показана последняя оценка каждого раунда на эту дату.
 
 | Раунд | Отправка, МСК | День оценки | NCORR | Топ по NCORR | NMMC | Итог по расписанию |
 |---|---|---|---:|---:|---:|---|
