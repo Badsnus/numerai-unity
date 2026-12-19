@@ -50,8 +50,6 @@ tr.focus td:last-child{font-weight:500;color:var(--accent)}
 .t-score .grid{gap:94px}.t-score .sub,.t-split .sub{font-size:33px}
 .t-split .grid{grid-template-columns:1.2fr 1fr;gap:76px}.t-split td{font-size:32px;padding:26px 8px;text-align:left}.t-split td:first-child{width:250px;font-weight:500}
 .t-clean .grid{grid-template-columns:1.13fr 1fr}.t-clean h3{font-size:41px}
-.t-model .grid{grid-template-columns:1.35fr 1fr}
-.t-model p{font-size:32px;line-height:1.27}.t-model h3{margin-bottom:13px;font-size:39px}
 .t-resid .grid{grid-template-columns:1.06fr 1fr;gap:100px}
 .t-resid .formula{font-size:60px;font-weight:500;letter-spacing:-.035em}
 .t-mix h2,.t-check h2{font-size:70px}.t-mix .grid{grid-template-columns:1.12fr 1fr;gap:104px}.t-mix td{font-size:33px;padding:21px 10px}.t-mix .sub{font-size:31px}
@@ -86,8 +84,6 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-april .col:first-child svg{width:96%}
 .t-case .col:first-child{justify-content:space-between}
 .t-case .col:first-child svg{width:94%}
-.t-model .rule{padding-top:22px}
-.t-model .grid{gap:73px}
 .t-case td{padding:16px 10px}
 .t-case .grid{grid-template-columns:1.04fr 1fr}
 .t-case .col:first-child svg{width:93%}
@@ -100,10 +96,6 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-data .sub{font-size:29px}
 .t-data td{padding:14px 12px}
 .t-score h3,.t-mix h3{font-size:40px}
-.t-model .rule{padding-top:17px}
-.t-model h3{margin-bottom:9px}
-.t-model .grid{grid-template-columns:1.28fr 1fr}
-.t-model p{font-size:31px}
 .t-clean td{padding:15px 9px}
 .t-first h2{margin-bottom:23px}
 .t-first .idea{font-size:36px;color:var(--sub)}
@@ -158,6 +150,25 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 .t-split .gaps td{padding:18px 8px;font-size:33px;font-weight:500;vertical-align:top}
 .t-split .gaps td:first-child{width:205px;color:var(--accent)}
 .t-split .gaps td span{display:block;color:var(--sub);font-size:28px;line-height:1.32;font-weight:400;margin-top:8px}
+.t-model h2{margin:44px 0 23px}
+.t-model .trial-context{font-size:29px;color:var(--sub);margin-bottom:26px}
+.t-model .trial-context span:first-child{color:var(--fg);font-size:33px;font-weight:500}
+.t-model .trials{table-layout:fixed;text-align:left;flex:1}
+.trials th,.trials td{padding:9px 10px;line-height:1.13;border:0}
+.trials th{font-size:27px}
+.trials td{font-size:29px}
+.trials tbody{border-top:2px solid var(--line)}
+.trials tbody th{color:var(--fg);font-size:31px;line-height:1.2}
+.trials .features{background:var(--shade)}
+.trials .features th{color:var(--accent)}
+.trials tbody tr+tr td{border-top:1px solid #d3dae0}
+.trials td:nth-last-child(4),.trials td:nth-last-child(3),.trials thead th:nth-child(3),.trials thead th:nth-child(4){text-align:center}
+.trials thead th:last-child{text-align:right}
+.trials .ic{display:flex;justify-content:space-between;align-items:center;font-size:30px}
+.trials .ic i{height:20px;background:var(--bar)}
+.trials .best{color:var(--accent);font-weight:500}
+.trials .best i{background:var(--blue)}
+.t-model .foot{margin-top:15px;padding-top:23px;font-size:30px}
 </style>
 </head>
 <body>
@@ -327,41 +338,27 @@ main+main{break-before:page}.slide{zoom:1!important;transform:none!important}
 <main>
 <section class="slide t-model light" data-cu-slide="06-model" aria-label="Модели и признаки">
 <header><div class="logo"><svg viewBox="0 0 362 413" aria-hidden="true"><use href="#unity"/></svg>Numerai Unity</div><span>Модели и признаки<b>06</b></span></header>
-<h2 data-cu-role="title">Что помогло обойти базовый LightGBM?</h2>
-<div class="grid">
-<div class="col"><h3>2017–2018 годы · 677 820 наблюдений</h3><svg role="img" aria-label="Наибольший IC у LightGBM с признаком страны. Агрегаты снизили качество." viewBox="0 0 930 453">
-<text x="0" y="30" text-anchor="start" font-size="28" class="muted">Модель и признаки</text>
-<text x="929" y="30" text-anchor="end" font-size="28" class="muted">Средний IC</text>
-<line x1="0.00" y1="52.00" x2="929.00" y2="52.00" stroke="var(--line)" stroke-width="2" />
-<text x="0" y="94" text-anchor="start" font-size="32" class="">Ridge</text>
-<rect x="490.00" y="70.00" width="157.91" height="26.00" fill="var(--bar)"/>
-<text x="929" y="94" text-anchor="end" font-size="33" class="">0,02017</text>
-<text x="0" y="143" text-anchor="start" font-size="32" class="">Базовый LightGBM</text>
-<rect x="490.00" y="119.00" width="182.49" height="26.00" fill="var(--bar)"/>
-<text x="929" y="143" text-anchor="end" font-size="33" class="">0,02331</text>
-<text x="0" y="192" text-anchor="start" font-size="32" class="">Настроенный LightGBM</text>
-<rect x="490.00" y="168.00" width="196.66" height="26.00" fill="var(--bar)"/>
-<text x="929" y="192" text-anchor="end" font-size="33" class="">0,02512</text>
-<text x="0" y="241" text-anchor="start" font-size="32" class="">100 признаков + 22 фактора</text>
-<rect x="490.00" y="217.00" width="225.08" height="26.00" fill="var(--blue)"/>
-<text x="929" y="241" text-anchor="end" font-size="33" class="key">0,02875</text>
-<text x="0" y="290" text-anchor="start" font-size="32" class="">122 признака + агрегаты</text>
-<rect x="490.00" y="266.00" width="189.38" height="26.00" fill="var(--bar)"/>
-<text x="929" y="290" text-anchor="end" font-size="33" class="">0,02419</text>
-<text x="0" y="339" text-anchor="start" font-size="32" class="">122 + 50 отобранных</text>
-<rect x="490.00" y="315.00" width="226.81" height="26.00" fill="var(--bar)"/>
-<text x="929" y="339" text-anchor="end" font-size="33" class="">0,02897</text>
-<text x="0" y="388" text-anchor="start" font-size="32" class="">Все 1 039 признаков</text>
-<rect x="490.00" y="364.00" width="276.68" height="26.00" fill="var(--bar)"/>
-<text x="929" y="388" text-anchor="end" font-size="33" class="">0,03534</text>
-<text x="0" y="437" text-anchor="start" font-size="32" class="">372 признака и страна</text>
-<rect x="490.00" y="413.00" width="282.00" height="26.00" fill="var(--blue)"/>
-<text x="929" y="437" text-anchor="end" font-size="33" class="key">0,03602</text></svg></div>
-<div class="col"><div><h3>Настройки</h3><p>Сравнили по три варианта. На 100 признаках выбрали глубину 4 и до 15 листьев.</p></div>
-<div class="rule"><h3>Признаки</h3><p>Средние, разброс и ранги снизили IC. Лучший результат дал набор со страной.</p></div>
-<div class="rule"><h3>Первый ансамбль</h3><p>Взяли <em>четыре прогноза</em> — три разных бустинга и историю самой акции.</p></div></div>
-</div>
-<div class="foot"><span>Первые три модели обучили на одних и тех же 100 анонимных признаках. Зазор — 14 недель.</span></div>
+<h2 data-cu-role="title">Как настройки и признаки повлияли на IC?</h2>
+<div class="row trial-context"><span>Каждая строка — отдельная модель.</span><span>2017–2018 годы　·　677 820 наблюдений　·　Зазор 14 недель</span></div>
+<table class="trials" aria-label="Сравнение моделей по среднему недельному IC">
+<colgroup><col style="width:15%"><col style="width:22%"><col style="width:9%"><col style="width:8%"><col style="width:28%"><col style="width:18%"></colgroup>
+<thead><tr><th>Что меняли</th><th>Модель</th><th>Деревьев</th><th>Глубина</th><th>На чём обучали</th><th>Средний IC</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3">Модель<br>и настройки</th><td>Ridge</td><td>—</td><td>—</td><td>100 анонимных признаков</td><td><div class="ic"><i aria-hidden="true" style="width:83.7px"></i>0,02017</div></td></tr>
+<tr><td>Базовый LightGBM</td><td>300</td><td>6</td><td>100 анонимных признаков</td><td><div class="ic"><i aria-hidden="true" style="width:96.7px"></i>0,02331</div></td></tr>
+<tr><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>100 анонимных признаков</td><td><div class="ic best"><i aria-hidden="true" style="width:104.2px"></i>0,02512</div></td></tr>
+</tbody>
+<tbody class="features">
+<tr><th scope="rowgroup" rowspan="3">Только<br>признаки</th><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>100 признаков + 22 фактора</td><td><div class="ic best"><i aria-hidden="true" style="width:119.3px"></i>0,02875</div></td></tr>
+<tr><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>122 + агрегаты и ранги</td><td><div class="ic"><i aria-hidden="true" style="width:100.4px"></i>0,02419</div></td></tr>
+<tr><td>Настроенный LightGBM</td><td>220</td><td>4</td><td>122 + 50 отобранных признаков</td><td><div class="ic"><i aria-hidden="true" style="width:120.2px"></i>0,02897</div></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="2">Признаки<br>и настройки</th><td>LightGBM</td><td>520</td><td>4</td><td>Все 1 039 признаков</td><td><div class="ic"><i aria-hidden="true" style="width:146.7px"></i>0,03534</div></td></tr>
+<tr><td>LightGBM</td><td>360</td><td>6</td><td>372 признака + страна</td><td><div class="ic best"><i aria-hidden="true" style="width:149.5px"></i>0,03602</div></td></tr>
+</tbody>
+</table>
+<div class="foot"><span>При тех же настройках LightGBM добавили 22 финансовых фактора. Средний IC вырос <em>с 0,02512 до 0,02875</em>.</span></div>
 </section>
 </main>
 
